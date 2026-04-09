@@ -409,10 +409,18 @@ img { display: block; max-width: 100%; height: auto; }
 .places-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: 18px; }
 .place-card {
   background: var(--white); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 24px;
+  border-radius: var(--radius); overflow: hidden; padding: 0;
   box-shadow: var(--shadow-sm); transition: all 0.3s ease;
 }
 .place-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--gold-light); }
+.place-card-img { height: 180px; overflow: hidden; position: relative; }
+.place-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.place-card:hover .place-card-img img { transform: scale(1.06); }
+.place-card-body { padding: 22px 24px; }
+.place-card > .place-card-header { padding: 22px 24px 0; }
+.place-card > .place-card-address { padding: 0 24px; }
+.place-card > .place-card-dist { padding: 0 24px; }
+.place-card > .place-card-desc { padding: 0 24px 22px; margin-top: 12px; }
 .place-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .place-card-name { font-family: var(--serif); font-size: 1.03rem; font-weight: 600; color: var(--dark); line-height: 1.3; }
 .place-badge {
@@ -535,7 +543,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 <!-- ===================== SECTION 1: HERO ===================== -->
 <section id="hero">
   <div class="hero-bg">
-    <img src="assets/images/welcome.jpg" alt="135 W Hawthorn St — Bankers Hill, San Diego" loading="eager">
+    <img src="assets/images/hero.png" alt="135 W Hawthorn St — Bankers Hill, San Diego" loading="eager">
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-vignette"></div>
@@ -568,7 +576,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
     <a href="#checkin"     class="nav-link"><span class="icon">🔑</span>Check-In</a>
     <a href="#wifi"        class="nav-link"><span class="icon">📶</span>WiFi</a>
     <a href="#parking"     class="nav-link"><span class="icon">🚗</span>Parking</a>
-    <a href="#rules"       class="nav-link"><span class="icon">📋</span>Rules</a>
+    <a href="#rules"       class="nav-link"><span class="icon">📋</span>Guidelines</a>
     <a href="#explore"     class="nav-link"><span class="icon">🌊</span>Explore</a>
     <a href="#dining"      class="nav-link"><span class="icon">🍽️</span>Dining</a>
     <a href="#groceries"   class="nav-link"><span class="icon">🛒</span>Groceries</a>
@@ -599,23 +607,23 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 </section>
 
 <!-- ===================== SECTION 4: FEATURE CARDS ===================== -->
-<section style="padding: 72px 24px; background: var(--bg-warm);">
+<section style="padding: 72px 24px; background: var(--dark);">
   <div class="container">
     <div class="card-grid">
-      <div class="card">
+      <div class="card" style="background:var(--dark-2);border-color:rgba(255,255,255,0.08);">
         <span class="card-icon">🌇</span>
-        <div class="card-title">Central San Diego Location</div>
-        <div class="card-text">Nestled in the charming Bankers Hill neighborhood — just minutes from Little Italy, Downtown, Balboa Park, and stunning waterfront views. Perfect for families, groups, and business travelers.</div>
+        <div class="card-title" style="color:#fff;">Central San Diego Location</div>
+        <div class="card-text" style="color:rgba(255,255,255,0.58);">Nestled in the charming Bankers Hill neighborhood — just minutes from Little Italy, Downtown, Balboa Park, and stunning waterfront views. Perfect for families, groups, and business travelers.</div>
       </div>
-      <div class="card">
+      <div class="card" style="background:var(--dark-2);border-color:rgba(255,255,255,0.08);">
         <span class="card-icon">☀️</span>
-        <div class="card-title">Perfect for Every Traveler</div>
-        <div class="card-text">A comfortable, fully equipped space designed for relaxation with easy access to major roads, rideshare pickups, and public transit. Everything you need within reach.</div>
+        <div class="card-title" style="color:#fff;">Perfect for Every Traveler</div>
+        <div class="card-text" style="color:rgba(255,255,255,0.58);">A comfortable, fully equipped space designed for relaxation with easy access to major roads, rideshare pickups, and public transit. Everything you need within reach.</div>
       </div>
-      <div class="card">
+      <div class="card" style="background:var(--dark-2);border-color:rgba(255,255,255,0.08);">
         <span class="card-icon">🍔</span>
-        <div class="card-title">Food Delivered to Your Door</div>
-        <div class="card-text">Order via Uber Eats or DoorDash to <em>135 W Hawthorn St, San Diego, CA 92101</em>. Add note: <em>"Front door is up the stairs."</em> Keep your phone nearby for driver updates.</div>
+        <div class="card-title" style="color:#fff;">Food Delivered to Your Door</div>
+        <div class="card-text" style="color:rgba(255,255,255,0.58);">Order via Uber Eats or DoorDash to <em style="color:var(--gold-light);">135 W Hawthorn St, San Diego, CA 92101</em>. Add note: <em style="color:var(--gold-light);">"Front door is up the stairs."</em> Keep your phone nearby for driver updates.</div>
       </div>
     </div>
   </div>
@@ -625,7 +633,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 <section id="map-section">
   <div class="map-img-container" id="aerial-map">
     <div class="map-badge">🗺️ &nbsp;Property Overview &nbsp;·&nbsp; Bankers Hill, San Diego</div>
-    <img src="assets/images/property-overview.jpeg" alt="Property overview — 135 W Hawthorn St, San Diego" loading="lazy" style="width:100%;display:block;">
+    <img src="assets/images/property-overview-1.png" alt="Property overview — 135 W Hawthorn St, San Diego" loading="lazy" style="width:100%;display:block;object-fit:cover;object-position:center 40%;">
     <div class="map-overlay-top"></div>
     <div class="map-overlay-bottom"></div>
     <div class="map-zoom-hint" id="zoom-hint">Click to zoom in</div>
@@ -654,6 +662,11 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
     </div>
   </div>
 </section>
+
+<!-- ===================== AERIAL MAP STRIP ===================== -->
+<div style="overflow:hidden;">
+  <img src="assets/images/aerial-map.png" alt="Aerial map — 135 W Hawthorn St, San Diego" loading="lazy" style="width:100%;height:450px;object-fit:cover;display:block;">
+</div>
 
 <!-- ===================== SECTION 6: DIRECTIONS ===================== -->
 <section id="directions" class="section">
@@ -728,7 +741,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 <!-- ===================== SECTION 7: CHECK-IN ===================== -->
 <div class="split" id="checkin">
   <div class="split-image">
-    <img src="assets/images/welcome.jpg" alt="Property entrance — 135 W Hawthorn St" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <img src="assets/images/check-in.png" alt="Property entrance — 135 W Hawthorn St" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
   </div>
   <div class="split-content">
     <p class="section-tag">🔑 &nbsp;Check-In</p>
@@ -774,12 +787,12 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 <!-- ===================== SECTION 8: WIFI ===================== -->
 <div class="split reverse" id="wifi">
   <div class="split-image">
-    <img src="assets/images/starbucks.jpg" alt="Stay connected at 135 Hawthorn" loading="lazy">
+    <img src="assets/images/wifi-access.png" alt="Stay connected at 135 Hawthorn" loading="lazy">
   </div>
-  <div class="split-content" style="background:var(--bg);">
+  <div class="split-content" style="background:var(--dark);">
     <p class="section-tag">📶 &nbsp;WiFi Access</p>
-    <h2 class="section-title" style="color:var(--dark);">Stay Connected</h2>
-    <p style="font-size:0.93rem;color:var(--text-muted);margin-bottom:24px;">Fast, reliable internet throughout the entire home. The password is case-sensitive.</p>
+    <h2 class="section-title" style="color:#fff;">Stay Connected</h2>
+    <p style="font-size:0.93rem;color:rgba(255,255,255,0.58);margin-bottom:24px;">Fast, reliable internet throughout the entire home. The password is case-sensitive.</p>
     <div class="wifi-card" style="margin:0;">
       <div class="wifi-icon">📶</div>
       <div class="wifi-label">Network Name</div>
@@ -791,18 +804,18 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
       <button class="btn-copy-wifi" onclick="copyWifiPassword()">📋 &nbsp;Copy Password</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
-      <div class="info-item">
+      <div class="info-item info-item-dark">
         <span class="info-item-icon">✅</span>
         <div>
           <div class="info-item-title">Quick Fixes</div>
           <div class="info-item-text">Double-check the network name and password · Make sure WiFi is turned on · Move closer to the living room for a stronger signal · Toggle WiFi off and back on · Restart your device</div>
         </div>
       </div>
-      <div class="info-item">
+      <div class="info-item info-item-dark">
         <span class="info-item-icon">🔌</span>
         <div>
           <div class="info-item-title">Restart the Router</div>
-          <div class="info-item-text">Router is <strong>below the living room TV</strong>. Unplug the power cable, wait 30–60 sec, plug back in, allow 2–3 minutes for full reconnection.</div>
+          <div class="info-item-text">Router is <strong style="color:rgba(255,255,255,0.88);">below the living room TV</strong>. Unplug the power cable, wait 30–60 sec, plug back in, allow 2–3 minutes for full reconnection.</div>
         </div>
       </div>
     </div>
@@ -818,8 +831,8 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
       <p class="section-desc">2 dedicated spaces inside the garage, plus ample street parking available throughout the neighborhood.</p>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;">
-      <img src="assets/images/welcome.jpg" alt="Property exterior" loading="lazy" style="width:100%;border-radius:var(--radius);height:280px;object-fit:cover;">
-      <img src="assets/images/property-overview.jpeg" alt="Property overview" loading="lazy" style="width:100%;border-radius:var(--radius);height:280px;object-fit:cover;">
+      <img src="assets/images/parking-1.png?v=2" alt="Garage parking entrance" loading="lazy" style="width:100%;border-radius:var(--radius);height:280px;object-fit:cover;object-position:center 60%;">
+      <img src="assets/images/parking-2.png" alt="Property exterior with garage" loading="lazy" style="width:100%;border-radius:var(--radius);height:280px;object-fit:cover;">
     </div>
     <div class="card-grid">
       <div class="card">
@@ -848,10 +861,10 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 <!-- ===================== SECTION 10: HOUSE RULES ===================== -->
 <div class="split split-dark" id="rules">
   <div class="split-image">
-    <img src="assets/images/welcome.jpg" alt="135 W Hawthorn St" loading="lazy">
+    <img src="assets/images/guidelines.png" alt="135 W Hawthorn St house rules" loading="lazy">
   </div>
   <div class="split-content" style="background:var(--dark);">
-    <p class="section-tag" style="color:var(--gold-light);">📋 &nbsp;House Rules</p>
+    <p class="section-tag" style="color:var(--gold-light);">📋 &nbsp;Guidelines</p>
     <h2 class="section-title" style="color:#fff;">Keeping the Home<br>at Its Best</h2>
     <p style="font-size:0.93rem;color:rgba(255,255,255,0.58);margin-bottom:28px;">A few simple guidelines ensure a seamless stay for everyone.</p>
     <div class="info-list">
@@ -903,78 +916,78 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
       <p class="section-desc">Bankers Hill puts you right in the center of San Diego's best spots — perfect for sightseeing, outdoor adventures, and unforgettable experiences.</p>
     </div>
 
-    <div class="cat-label">🌊 Beaches &amp; Coastline</div>
+    <div class="cat-label">⚓ San Diego Icons</div>
     <div class="places-grid" style="margin-bottom: 32px;">
       <div class="place-card">
-        <img src="assets/images/la-jolla-cove.png" alt="La Jolla Cove" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/uss-midway-museum.png" alt="USS Midway Museum" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">La Jolla Cove</div>
-          <span class="place-badge">~20 min</span>
+          <div class="place-card-name">USS Midway Museum</div>
+          <span class="place-badge">~10 min</span>
         </div>
-        <div class="place-card-address">📍 1100 Coast Blvd, La Jolla, CA 92037</div>
-        <div class="place-card-dist">🚗 ~20 mins drive</div>
-        <div class="place-card-desc">One of San Diego's most iconic coastal spots — stunning ocean views, sea caves, and the famous snorkeling area. A must-see for any visitor.</div>
+        <div class="place-card-address">📍 910 N Harbor Dr, San Diego, CA</div>
+        <div class="place-card-dist">🚗 ~8–10 mins drive</div>
+        <div class="place-card-desc">Historic aircraft carrier turned museum with interactive exhibits. One of San Diego's top-rated attractions — an unforgettable experience for all ages.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/la-jolla-shores.jpg" alt="La Jolla Shores" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/spruce-street-suspension-bridge.png" alt="Spruce Street Suspension Bridge" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">La Jolla Shores</div>
-          <span class="place-badge">~20 min</span>
+          <div class="place-card-name">Spruce Street Suspension Bridge</div>
+          <span class="place-badge">~5 min</span>
         </div>
-        <div class="place-card-address">📍 8200 Camino del Oro, La Jolla, CA 92037</div>
-        <div class="place-card-dist">🚗 ~20 mins drive</div>
-        <div class="place-card-desc">A wide, sandy beach perfect for swimming, kayaking, and watching surfers. Beautiful sunset views and a relaxed, family-friendly atmosphere.</div>
+        <div class="place-card-address">📍 Spruce St, San Diego, CA</div>
+        <div class="place-card-dist">🚗 ~3–5 mins drive</div>
+        <div class="place-card-desc">Hidden gem right in Bankers Hill with scenic views and a fun, slightly swaying walk. Great for quick photos and a unique local experience.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/blacks-beach.png" alt="Black's Beach" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/museum-of-illusions.png" alt="Museum of Illusions San Diego" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">Black's Beach</div>
-          <span class="place-badge">~25 min</span>
+          <div class="place-card-name">Museum of Illusions</div>
+          <span class="place-badge">~10 min</span>
         </div>
-        <div class="place-card-address">📍 La Jolla, CA 92037 (below Torrey Pines)</div>
-        <div class="place-card-dist">🚗 ~25 mins drive</div>
-        <div class="place-card-desc">A secluded, scenic beach at the base of Torrey Pines cliffs — accessible via a trail. Known for its dramatic backdrop and natural beauty.</div>
+        <div class="place-card-address">📍 665 Fifth Ave, San Diego, CA</div>
+        <div class="place-card-dist">🚗 ~7–10 mins drive</div>
+        <div class="place-card-desc">Fun, interactive attraction perfect for groups and photos. A great indoor activity if you want something different — highly Instagrammable.</div>
       </div>
     </div>
 
-    <div class="cat-label">🌅 Nature &amp; Iconic Landmarks</div>
+    <div class="cat-label">🏛️ Culture &amp; Parks</div>
     <div class="places-grid" style="margin-bottom: 32px;">
       <div class="place-card">
-        <img src="assets/images/torrey-pines.jpg" alt="Torrey Pines State Reserve" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/museum-of-us.png" alt="Museum of Us" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">Torrey Pines State Reserve</div>
-          <span class="place-badge">~25 min</span>
+          <div class="place-card-name">Museum of Us</div>
+          <span class="place-badge">~5 min</span>
         </div>
-        <div class="place-card-address">📍 12600 N Torrey Pines Rd, San Diego, CA</div>
-        <div class="place-card-dist">🚗 ~25 mins drive</div>
-        <div class="place-card-desc">Breathtaking hiking trails through rare Torrey pines with sweeping views of the Pacific. One of California's most scenic coastal reserves.</div>
+        <div class="place-card-address">📍 1350 El Prado, San Diego, CA</div>
+        <div class="place-card-dist">🚗 ~5 mins drive</div>
+        <div class="place-card-desc">Cultural museum inside Balboa Park featuring exhibits about humanity, history, and anthropology. Fascinating and thought-provoking for all visitors.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/sunset-cliffs.png" alt="Sunset Cliffs Natural Park" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/balboa-park.png" alt="Balboa Park" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">Sunset Cliffs Natural Park</div>
-          <span class="place-badge">~15 min</span>
+          <div class="place-card-name">Balboa Park</div>
+          <span class="place-badge">~5 min</span>
         </div>
-        <div class="place-card-address">📍 Sunset Cliffs Blvd, San Diego, CA 92107</div>
-        <div class="place-card-dist">🚗 ~15 mins drive</div>
-        <div class="place-card-desc">Dramatic rocky bluffs with breathtaking ocean views — especially stunning at sunset. A favorite spot for locals and photographers alike.</div>
+        <div class="place-card-address">📍 1549 El Prado, San Diego, CA 92101</div>
+        <div class="place-card-dist">🚗 ~5–7 mins drive</div>
+        <div class="place-card-desc">Iconic San Diego park with gardens, world-class museums, and beautiful walking paths. One of the largest urban cultural parks in the US — right in your backyard.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/birch-aquarium.jpg" alt="Birch Aquarium at Scripps" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/san-diego-waterfront.png" alt="San Diego Waterfront" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">Birch Aquarium at Scripps</div>
-          <span class="place-badge">~20 min</span>
+          <div class="place-card-name">San Diego Waterfront</div>
+          <span class="place-badge">~8 min</span>
         </div>
-        <div class="place-card-address">📍 2300 Expedition Way, La Jolla, CA 92037</div>
-        <div class="place-card-dist">🚗 ~20 mins drive</div>
-        <div class="place-card-desc">A world-class aquarium featuring fascinating ocean exhibits, a giant kelp tank, and incredible views of La Jolla. Great for families and ocean lovers.</div>
+        <div class="place-card-address">📍 N Harbor Dr, San Diego, CA 92101</div>
+        <div class="place-card-dist">🚗 ~8–10 mins drive</div>
+        <div class="place-card-desc">A beautiful waterfront promenade along the harbor with stunning bay views, restaurants, and easy access to the USS Midway and ferry terminal.</div>
       </div>
     </div>
 
     <div class="cat-label">⏳ Arrived Early? Do This First</div>
     <div class="places-grid" style="margin-bottom: 28px;">
       <div class="place-card">
-        <img src="assets/images/blue-bottle-coffee.jpg" alt="James Coffee Co." loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/james-coffee-co.png" alt="James Coffee Co." loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">James Coffee Co.</div>
           <span class="place-badge">~5 min</span>
@@ -984,7 +997,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
         <div class="place-card-desc">Trendy industrial-style coffee shop perfect for coffee, quick bites, or catching up on emails while waiting for check-in.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/better-buzz.jpg" alt="Lofty Coffee Little Italy" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/lofty.png" alt="Lofty Coffee Little Italy" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">Lofty Coffee Little Italy</div>
           <span class="place-badge">~6 min</span>
@@ -994,9 +1007,9 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
         <div class="place-card-desc">Local favorite with amazing pastries and brunch. Relaxing atmosphere with indoor and outdoor seating — a great spot to settle in before check-in.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/ob-beans.jpg" alt="Balboa Park" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/balboa-park.png" alt="Balboa Park" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
-          <div class="place-card-name">Balboa Park</div>
+          <div class="place-card-name">Balboa Park Walk</div>
           <span class="place-badge">~5 min</span>
         </div>
         <div class="place-card-address">📍 1549 El Prado, San Diego, CA 92101</div>
@@ -1014,7 +1027,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
 
 <!-- ===================== SECTION 12: PHOTO STRIP ===================== -->
 <div class="photo-strip">
-  <img src="assets/images/beach.png" alt="San Diego coastline" loading="lazy">
+  <img src="assets/images/explore.jpeg" alt="San Diego coastline" loading="lazy">
   <div class="photo-strip-overlay"></div>
 </div>
 
@@ -1027,106 +1040,142 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
       <p class="section-desc">San Diego's dining scene is world-class. From ocean-view fine dining to casual local favorites — there's something for every mood and occasion.</p>
     </div>
 
-    <div class="cat-label">🌅 Ocean Views &amp; Fine Dining</div>
+    <div class="cat-label">🍝 Modern &amp; Upscale Dining</div>
     <div class="places-grid" style="margin-bottom: 40px;">
       <div class="place-card">
-        <img src="assets/images/george's-at-the-cove.png" alt="George's at the Cove" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
-        <div class="place-card-header">
-          <div class="place-card-name">George's at the Cove</div>
-          <span class="place-badge">~20 min</span>
-        </div>
-        <div class="place-card-address">📍 1250 Prospect St, La Jolla, CA 92037</div>
-        <div class="place-card-dist">🚗 ~20 mins drive</div>
-        <div class="place-card-desc">Iconic La Jolla restaurant with stunning ocean views. Acclaimed California cuisine served across three distinct dining levels — perfect for a special evening.</div>
-      </div>
-      <div class="place-card">
-        <img src="assets/images/duke's-la -jolla.png" alt="Duke's La Jolla" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
-        <div class="place-card-header">
-          <div class="place-card-name">Duke's La Jolla</div>
-          <span class="place-badge">~20 min</span>
-        </div>
-        <div class="place-card-address">📍 1216 Prospect St, La Jolla, CA 92037</div>
-        <div class="place-card-dist">🚗 ~20 mins drive</div>
-        <div class="place-card-desc">Hawaiian-inspired oceanfront dining with sweeping views of the Pacific. Famous for fresh seafood, tropical cocktails, and spectacular sunsets.</div>
-      </div>
-    </div>
-
-    <div class="cat-label">🍽️ Walkable from the Property</div>
-    <div class="places-grid" style="margin-bottom: 40px;">
-      <div class="place-card">
-        <img src="assets/images/Puesto-La-Jolla.png" alt="CUCINA urbana" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/cucina-urbana.png" alt="CUCINA urbana" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">CUCINA urbana</div>
-          <span class="place-badge">3 min walk</span>
+          <span class="place-badge">~8 min walk</span>
         </div>
         <div class="place-card-address">📍 505 Laurel St, San Diego, CA 92101</div>
         <div class="place-card-dist">🚶 0.5 miles · ~3 mins drive · ~8 mins walk</div>
-        <div class="place-card-desc">Modern Italian with a California twist. Cozy ambiance with a creative menu — perfect for a relaxed dinner just steps from the property.</div>
+        <div class="place-card-desc">Modern Italian with a California twist. Cozy ambiance, perfect for dinner — one of the most beloved restaurants in the neighborhood.</div>
       </div>
       <div class="place-card">
-        <img src="assets/images/brockton-villa.png" alt="Mister A's" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/mister-a.png" alt="Mister A's" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">Mister A's</div>
-          <span class="place-badge">~5 min</span>
+          <span class="place-badge">~10 min walk</span>
         </div>
         <div class="place-card-address">📍 2550 5th Ave, San Diego, CA 92103</div>
-        <div class="place-card-dist">🚗 0.6 miles · ~4–5 mins drive · ~10 mins walk</div>
-        <div class="place-card-desc">Upscale dining with panoramic city views from the 12th floor. Great for date nights and special occasions with an impressive wine list.</div>
+        <div class="place-card-dist">🚶 0.6 miles · ~4–5 mins drive · ~10 mins walk</div>
+        <div class="place-card-desc">Upscale dining with panoramic city views. Great for date nights and special occasions — a San Diego institution with an impressive wine list.</div>
+      </div>
+    </div>
+
+    <div class="cat-label">☀️ Casual Bankers Hill Favorites</div>
+    <div class="places-grid" style="margin-bottom: 40px;">
+      <div class="place-card">
+        <img src="assets/images/parc-bistro-brasserie-2.png" alt="Parc Bistro-Brasserie" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
+        <div class="place-card-header">
+          <div class="place-card-name">Parc Bistro-Brasserie</div>
+          <span class="place-badge">~12 min walk</span>
+        </div>
+        <div class="place-card-address">📍 2760 Fifth Ave, San Diego, CA 92103</div>
+        <div class="place-card-dist">🚶 0.7 miles · ~5 mins drive · ~12 mins walk</div>
+        <div class="place-card-desc">French-inspired cuisine across from Balboa Park. Elegant yet relaxed dining with a charming European atmosphere — perfect for a leisurely lunch or dinner.</div>
+      </div>
+      <div class="place-card">
+        <img src="assets/images/the-balboa-bar.png" alt="The Balboa Bar & Grill" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
+        <div class="place-card-header">
+          <div class="place-card-name">The Balboa Bar &amp; Grill</div>
+          <span class="place-badge">~10 min walk</span>
+        </div>
+        <div class="place-card-address">📍 1863 Fifth Ave, San Diego, CA 92101</div>
+        <div class="place-card-dist">🚶 0.6 miles · ~3–4 mins drive · ~10 mins walk</div>
+        <div class="place-card-desc">Casual local favorite known for amazing burgers. Perfect for a quick, satisfying meal in a laid-back neighborhood atmosphere.</div>
       </div>
     </div>
 
     <div class="alert alert-info">
       <span class="alert-icon">💡</span>
-      <div class="alert-text"><strong>Pro Tip:</strong> All nearby options are within walking distance, making it easy to explore the area without needing a car. Also try <strong>Parc Bistro-Brasserie</strong> (2760 Fifth Ave, French cuisine near Balboa Park) and <strong>The Balboa Bar &amp; Grill</strong> (1863 Fifth Ave, casual favorite for amazing burgers).</div>
+      <div class="alert-text"><strong>Pro Tip:</strong> All 4 restaurants are within walking distance — making it easy to explore the area without needing a car. Bankers Hill's dining scene rivals any neighborhood in San Diego.</div>
     </div>
   </div>
 </section>
 
 <!-- ===================== SECTION 14: GROCERIES ===================== -->
-<div class="split" id="groceries">
-  <div class="split-image">
-    <img src="assets/images/groceries.jpeg" alt="Nearby grocery stores" loading="lazy">
-  </div>
-  <div class="split-content" style="background:var(--bg);">
-    <p class="section-tag">🛒 &nbsp;Groceries</p>
-    <h2 class="section-title" style="color:var(--dark);">Stock Up Nearby</h2>
-    <p style="font-size:0.93rem;color:var(--text-muted);margin-bottom:28px;">Several convenient grocery options are within easy reach — from a quick walk to a short drive for full shopping trips.</p>
-    <div class="info-list">
-      <div class="info-item">
-        <span class="info-item-icon">🏪</span>
-        <div>
-          <div class="info-item-title">First &amp; Ivy Market &nbsp;<span style="font-size:0.78rem;font-weight:400;color:var(--text-muted);">3–5 min walk</span></div>
-          <div class="info-item-text">📍 2170 First Ave, San Diego, CA 92101 &nbsp;·&nbsp; 0.2 miles &nbsp;·&nbsp; Small local market for essentials, snacks, and quick items</div>
-        </div>
-      </div>
-      <div class="info-item">
-        <span class="info-item-icon">🛍️</span>
-        <div>
-          <div class="info-item-title">Ralphs &nbsp;<span style="font-size:0.78rem;font-weight:400;color:var(--text-muted);">5–7 min drive</span></div>
-          <div class="info-item-text">📍 101 G St, San Diego, CA 92101 &nbsp;·&nbsp; ~1.2 miles &nbsp;·&nbsp; Full-service grocery store with fresh produce, deli, and pharmacy. Open late — great for last-minute needs</div>
-        </div>
-      </div>
-      <div class="info-item">
-        <span class="info-item-icon">🌿</span>
-        <div>
-          <div class="info-item-title">Whole Foods Market &nbsp;<span style="font-size:0.78rem;font-weight:400;color:var(--text-muted);">7–10 min drive</span></div>
-          <div class="info-item-text">📍 711 University Ave, San Diego, CA 92103 &nbsp;·&nbsp; ~2 miles &nbsp;·&nbsp; Premium grocery with organic options and ready-to-eat meals</div>
-        </div>
-      </div>
-      <div class="info-item">
-        <span class="info-item-icon">🥑</span>
-        <div>
-          <div class="info-item-title">Trader Joe's &nbsp;<span style="font-size:0.78rem;font-weight:400;color:var(--text-muted);">~10 min drive</span></div>
-          <div class="info-item-text">📍 1072 Camino Del Rio N, San Diego, CA 92108 &nbsp;·&nbsp; ~3 miles &nbsp;·&nbsp; Affordable favorites, unique snacks, and easy meal options</div>
-        </div>
-      </div>
+<section id="groceries" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">🛒 &nbsp;Groceries</p>
+      <h2 class="section-title">Grocery Stores Nearby</h2>
+      <p class="section-desc">Great options within minutes of the property. All stores also offer delivery via Instacart if you prefer to stay in.</p>
     </div>
-    <div class="alert alert-info" style="margin-top: 16px;">
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+
+      <div class="place-card">
+        <div class="place-card-img">
+          <img src="assets/images/first-Ivy-market.png" alt="First & Ivy Market" loading="lazy" style="width:100%; object-fit:cover; object-position:center 25%; display:block;">
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-header">
+            <div class="place-card-name">First &amp; Ivy Market</div>
+            <span class="place-badge">Closest</span>
+          </div>
+          <div class="place-card-address">📍 2170 First Ave, San Diego, CA 92101</div>
+          <div class="place-card-dist">🚶 ~3–5 min walk &nbsp;·&nbsp; 0.2 miles</div>
+          <div class="place-card-desc">Your closest neighborhood market for essentials, snacks, and quick items. Perfect for top-ups without needing a car.</div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-card-img">
+          <img src="assets/images/ralphs.jpg?v=2" alt="Ralphs" loading="lazy" style="width:100%; object-fit:cover; object-position:center 25%; display:block;">
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-header">
+            <div class="place-card-name">Ralphs</div>
+            <span class="place-badge">Full Service</span>
+          </div>
+          <div class="place-card-address">📍 101 G St, San Diego, CA 92101</div>
+          <div class="place-card-dist">🚗 ~5–7 min drive &nbsp;·&nbsp; ~1.2 miles</div>
+          <div class="place-card-desc">Full-service grocery store with fresh produce, deli, and pharmacy. Open late — great for last-minute needs and a widely used local chain.</div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-card-img">
+          <img src="assets/images/whole-foods-market.png" alt="Whole Foods Market" loading="lazy" style="width:100%; object-fit:cover; object-position:center 25%; display:block;">
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-header">
+            <div class="place-card-name">Whole Foods Market</div>
+            <span class="place-badge">Organic</span>
+          </div>
+          <div class="place-card-address">📍 711 University Ave, San Diego, CA 92103</div>
+          <div class="place-card-dist">🚗 ~7–10 min drive &nbsp;·&nbsp; ~2 miles</div>
+          <div class="place-card-desc">Premium grocery with organic options and ready-to-eat meals. Great for health-conscious shoppers and high-quality prepared foods.</div>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-card-img">
+          <img src="assets/images/trader-joes.jpg?v=2" alt="Trader Joe's" loading="lazy" style="width:100%; object-fit:cover; display:block;">
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-header">
+            <div class="place-card-name">Trader Joe's</div>
+            <span class="place-badge">Guest Favorite</span>
+          </div>
+          <div class="place-card-address">📍 1072 Camino Del Rio N, San Diego, CA 92108</div>
+          <div class="place-card-dist">🚗 ~10 min drive &nbsp;·&nbsp; ~3 miles</div>
+          <div class="place-card-desc">A guest favorite for unique snacks, ready-to-eat meals, and affordable organic options. Hugely popular among San Diego locals.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="alert alert-info" style="margin-top:28px;">
       <span class="alert-icon">💡</span>
-      <div class="alert-text"><strong>Pro Tip:</strong> For quick essentials, walk to First &amp; Ivy Market. For full grocery runs, Ralphs is the most convenient and closest major store.</div>
+      <div class="alert-text">
+        <strong>Shopping Tip:</strong> For quick essentials, <strong>First &amp; Ivy Market</strong> is just a short walk away. For full grocery runs, <strong>Ralphs</strong> is the closest major store. All options offer delivery via <strong>Instacart</strong> if you prefer to stay in.
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ===================== SECTION 15: TRASH MANAGEMENT ===================== -->
 <section id="trash" class="section section-alt">
@@ -1214,7 +1263,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
     <div class="cat-label" style="margin-top:40px;">🏥 Nearest Hospitals</div>
     <div class="places-grid" style="margin-bottom: 36px;">
       <div class="place-card">
-        <img src="assets/images/scripps-mercy-memorial-hospital.png" alt="Scripps Mercy Hospital San Diego" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/scripps-mercy-memorial-hospital.png" alt="Scripps Mercy Hospital San Diego" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">Scripps Mercy Hospital San Diego</div>
           <span class="place-badge">5–7 min</span>
@@ -1224,6 +1273,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
         <div class="place-card-desc">Full-service hospital with 24/7 emergency care. Closest major hospital to the property — equipped for all emergencies including trauma care.</div>
       </div>
       <div class="place-card">
+        <img src="assets/images/naval-medical-center-san-diego.png" alt="Naval Medical Center San Diego" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">Naval Medical Center San Diego</div>
           <span class="place-badge">~10 min</span>
@@ -1237,7 +1287,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
     <div class="cat-label">⛑️ Urgent Care (Non-Emergency)</div>
     <div class="places-grid" style="margin-bottom: 36px;">
       <div class="place-card">
-        <img src="assets/images/urgent.png" alt="Perlman Clinic San Diego" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/perlman-clinic-san-diego.png?v=2" alt="Perlman Clinic San Diego" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">Perlman Clinic San Diego</div>
           <span class="place-badge">5–7 min</span>
@@ -1265,7 +1315,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
     <div class="cat-label">👮 Nearest Police Stations</div>
     <div class="places-grid" style="margin-bottom: 36px;">
       <div class="place-card">
-        <img src="assets/images/sdpd-northern-division.png" alt="San Diego Police Department" loading="lazy" style="width:100%;border-radius:8px;height:180px;object-fit:cover;margin-bottom:14px;">
+        <img src="assets/images/sdpd-northern-division.png" alt="San Diego Police Department" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">San Diego Police Department</div>
           <span class="place-badge">5–7 min</span>
@@ -1275,6 +1325,7 @@ footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: cen
         <div class="place-card-desc">Main downtown police headquarters serving the area. For non-emergency assistance, noise complaints, or general concerns.</div>
       </div>
       <div class="place-card">
+        <img src="assets/images/police-station.png" alt="SDPD Central Division" loading="lazy" style="width:100%;height:180px;object-fit:cover;display:block;">
         <div class="place-card-header">
           <div class="place-card-name">SDPD — Central Division</div>
           <span class="place-badge">8–10 min</span>
